@@ -1,0 +1,11 @@
+<h2>Subscription Details</h2>
+<p>Level: {{subscription.level}}</p>
+<p>Price: {{subscription.price}}</p>
+<p>authorId ID: {{subscription.authorId}}</p>
+<p>Expiry Date: {{subscription.expiryDate}}</p>
+<a href="/subscriptions/{{subscription.id}}/edit">Edit</a>
+<form action="/subscriptions/{{subscription.id}}" method="post">
+  <input type="hidden" name="_method" value="delete">
+  <button type="submit">Delete</button>
+</form>
+<a href="/subscriptions">Back to Subscriptions</a>

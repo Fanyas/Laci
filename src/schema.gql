@@ -1,0 +1,261 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Image {
+  id: Float!
+  fileName: String!
+  fileKey: String!
+  url: String!
+  post: Post
+}
+
+type Comment {
+  """Comment ID"""
+  id: Int!
+
+  """Comment content"""
+  content: String!
+
+  """Comment post"""
+  post: Post!
+
+  """Comment author"""
+  author: User!
+
+  """Comment date"""
+  date: DateTime!
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type Post {
+  """Post ID"""
+  id: Int!
+
+  """Post title"""
+  title: String!
+
+  """Post content"""
+  content: String!
+
+  """Post author"""
+  author: User!
+
+  """Post comments"""
+  comments: [Comment!]
+  images: [Image!]
+  GetAllPostCommentsById(page: Int, perPage: Int): [Comment!]!
+}
+
+type Payment {
+  """Payment ID"""
+  id: Int!
+
+  """Payment user"""
+  user: User!
+
+  """Payment amount"""
+  amount: Int!
+
+  """Payment date"""
+  date: DateTime!
+
+  """Payment subscription"""
+  subscription: Subscription
+}
+
+type Subscription {
+  """Subscription ID"""
+  id: Int!
+
+  """Subscription name"""
+  level: String!
+
+  """Subscription price"""
+  price: Int!
+
+  """Subscription expiry date"""
+  expiryDate: String!
+
+  """Subscription author"""
+  author: User!
+
+  """Subscription payment"""
+  payments: Payment
+  GetAllSubscriptionPaymentsById(page: Int, perPage: Int): [Payment!]!
+}
+
+type User {
+  """User ID"""
+  id: Int!
+
+  """User email"""
+  email: String!
+
+  """User name"""
+  name: String!
+
+  """User password"""
+  password: String!
+
+  """User posts"""
+  posts: [Post!]
+
+  """User comments"""
+  comments: [Comment!]
+
+  """Users subscriptions"""
+  subscriptions: [Subscription!]
+
+  """Users payments"""
+  payments: [Payment!]
+  GetAllUserPostsById(page: Int, perPage: Int): [Post!]!
+  GetAllUserCommentsById(page: Int, perPage: Int): [Comment!]!
+  GetAllUserSubscriptionsById(page: Int, perPage: Int): [Subscription!]!
+  GetAllUserPaymentsById(page: Int, perPage: Int): [Payment!]!
+}
+
+type Query {
+  GetAllUsers(page: Int, perPage: Int): [User!]!
+  GetUserById(id: Int!): User!
+  GetAllPosts(page: Int, perPage: Int): [Post!]!
+  GetPostById(id: Int!): Post!
+  GetAllComments(page: Int, perPage: Int): [Comment!]!
+  GetCommentById(id: Int!): Comment!
+  GetAllSubscriptions(page: Int, perPage: Int): [Subscription!]!
+  GetSubscriptionById(id: Int!): Subscription!
+  GetAllPayments(page: Int, perPage: Int): [Payment!]!
+  GetPaymentById(id: Int!): Payment!
+}
+
+type Mutation {
+  CreateUser(createUserDto: CreateUserDto!): User!
+  UpdateUserById(id: Int!, updateUserDto: UpdateUserDto!): User!
+  RemoveUserById(id: Int!): User!
+  CreatePost(createPostDto: CreatePostDto!): Post!
+  UpdatePostById(id: Int!, updatePostDto: UpdatePostDto!): Post!
+  RemovePostById(id: Int!): Post!
+  CreateComment(createCommentDto: CreateCommentDto!): Comment!
+  UpdateCommentById(id: Int!, updateCommentDto: UpdateCommentDto!): Comment!
+  RemoveCommentById(id: Int!): Comment!
+  GetAllSubscriptions(createSubscriptionDto: CreateSubscriptionDto!): [Subscription!]!
+  UpdateSubscriptionById(id: Int!, updateSubscriptionDto: UpdateSubscriptionDto!): Subscription!
+  RemoveSubscriptionById(id: Int!): Subscription!
+  CreatePayment(createPaymentDto: CreatePaymentDto!): Payment!
+  UpdatePaymentById(id: Int!, updatePaymentDto: UpdatePaymentDto!): Payment!
+  RemovePaymentById(id: Int!): Payment!
+}
+
+input CreateUserDto {
+  """User email"""
+  email: String!
+
+  """User name"""
+  name: String!
+
+  """User password"""
+  password: String!
+}
+
+input UpdateUserDto {
+  """User email"""
+  email: String
+
+  """User name"""
+  name: String
+
+  """User password"""
+  password: String
+}
+
+input CreatePostDto {
+  """Post title"""
+  title: String!
+
+  """Post content"""
+  content: String!
+
+  """Post author ID"""
+  authorId: Int!
+}
+
+input UpdatePostDto {
+  """Post title"""
+  title: String
+
+  """Post content"""
+  content: String
+}
+
+input CreateCommentDto {
+  """Comment content"""
+  content: String!
+
+  """Post ID"""
+  postId: Int!
+
+  """Comment Author ID"""
+  authorId: Int!
+
+  """Comment date"""
+  date: DateTime
+}
+
+input UpdateCommentDto {
+  """Comment content"""
+  content: String
+
+  """Comment date"""
+  date: DateTime
+}
+
+input CreateSubscriptionDto {
+  """The subscription name"""
+  level: String!
+
+  """The price of the subscription"""
+  price: Int!
+
+  """The expiry date of the subscription"""
+  expiryDate: String!
+
+  """The ID of the subscription author"""
+  authorId: Int!
+}
+
+input UpdateSubscriptionDto {
+  """The subscription level"""
+  level: String
+
+  """The price of the subscription"""
+  price: Int
+
+  """The expiry date of the subscription"""
+  expiryDate: String
+}
+
+input CreatePaymentDto {
+  """Payment amount"""
+  amount: Int!
+
+  """Payment date"""
+  date: DateTime
+
+  """User ID"""
+  userId: Int!
+
+  """Subscription ID"""
+  subscriptionId: Int
+}
+
+input UpdatePaymentDto {
+  """Payment amount"""
+  amount: Int
+
+  """Payment date"""
+  date: DateTime
+}

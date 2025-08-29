@@ -1,0 +1,10 @@
+<h2>Edit Payment</h2>
+<form action="/payments/{{payment.id}}" method="post">
+  <input type="hidden" name="_method" value="patch">
+
+  <label for="amount">Amount:</label>
+  <input type="number" id="amount" name="amount" value="{{payment.amount}}" required>
+
+  <button type="submit">Update</button>
+</form>
+<a href="/payments/{{payment.id}}">Cancel</a>

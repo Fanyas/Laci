@@ -1,0 +1,9 @@
+<h2>Users</h2>
+<ul id="users-list">
+  {{#each users}}
+    <li>
+      <a href="/users/{{this.id}}">{{this.name}}</a>
+    </li>
+  {{/each}}
+</ul>
+<a href="/users/add">Add User</a>

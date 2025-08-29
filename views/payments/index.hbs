@@ -1,0 +1,11 @@
+<h2>Payments</h2>
+<ul id="payments-list">
+  {{#each payments}}
+    <li>
+      <a href="/payments/{{this.id}}">{{this.amount}}</a>
+    </li>
+  {{/each}}
+</ul>
+<a href="/payments/add">Add Payment</a>
+
+<ul id="events-list"></ul>

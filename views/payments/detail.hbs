@@ -1,0 +1,10 @@
+<h2>Payment Details</h2>
+<p>Amount: {{payment.amount}}</p>
+<p>User ID: {{payment.userId}}</p>
+<p>Subscription ID: {{payment.subscriptionId}}</p>
+<a href="/payments/{{payment.id}}/edit">Edit</a>
+<form action="/payments/{{payment.id}}" method="post">
+  <input type="hidden" name="_method" value="delete">
+  <button type="submit">Delete</button>
+</form>
+<a href="/payments">Back to Payments</a>

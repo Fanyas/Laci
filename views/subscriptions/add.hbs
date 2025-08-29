@@ -1,0 +1,19 @@
+<h2>Add Subscription</h2>
+<form action="/subscriptions" method="post">
+  <label for="level">Level:</label>
+  <input type="text" id="level" name="level" required>
+
+  <label for="price">Price:</label>
+  <input type="number" id="price" name="price" required>
+
+  <label for="authorId">Author ID:</label>
+  <input type="number" id="authorId" name="authorId" required>
+
+  <label for="expiryDate">Expiry Date:</label>
+  <select id="expiryDate" name="expiryDate" required>
+    <option value="month">Month</option>
+    <option value="year">Year</option>
+  </select>
+
+  <button type="submit">Add</button>
+</form>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    {{> head keywords=keywords content=content }}    <!-- Подключение meta-тегов -->
+    {{> styles }}   <!-- Подключение стилей -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastr@2.1.4/build/toastr.min.css">
+    {{#if signScript}}
+        <script src="{{signScript}}"></script>
+    {{/if}}
+    <title>{{title}}</title>
+</head>
+<body>
+    {{> header }}  <!-- Подключение шапки -->
+    
+    <main>
+        {{{body}}} <!-- Основной контент -->
+    </main>
+
+    {{#if extraScript}}
+        <script src="{{extraScript}}"></script>
+    {{/if}}
+    
+    {{> footer }}  <!-- Подключение подвала -->
+    {{> scripts }} <!-- Подключение скриптов -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+</body>
+</html>

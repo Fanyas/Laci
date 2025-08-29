@@ -1,0 +1,19 @@
+<h2>Edit Subscription</h2>
+<form action="/subscriptions/{{subscription.id}}" method="post">
+  <input type="hidden" name="_method" value="patch">
+
+  <label for="level">Level:</label>
+  <input type="text" id="level" name="level" value="{{subscription.level}}" required>
+
+  <label for="price">Price:</label>
+  <input type="number" id="price" name="price" value="{{subscription.price}}" required>
+
+  <label for="expiryDate">Expiry Date:</label>
+  <select id="expiryDate" name="expiryDate" required>
+    <option value="month" {{#if (eq subscription.expiryDate 'month')}}selected{{/if}}>Month</option>
+    <option value="year" {{#if (eq subscription.expiryDate 'year')}}selected{{/if}}>Year</option>
+  </select>
+
+  <button type="submit">Update</button>
+</form>
+<a href="/subscriptions/{{subscription.id}}">Cancel</a>

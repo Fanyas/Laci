@@ -1,0 +1,40 @@
+<h2>Post Details</h2>
+{{#if elapsedTime}}
+<p class="timing-info">Request execution time: {{elapsedTime}}ms</p>
+{{/if}}
+
+<p>Title: {{post.title}}</p>
+<p>Content: {{post.content}}</p>
+
+{{#if lastFile}}
+<div class="last-uploaded-image">
+    <h3>Last Uploaded Image:</h3>
+    <img src="{{lastFile.url}}" alt="{{lastFile.fileName}}" style="max-width: 300px; margin: 10px;">
+</div>
+{{/if}}
+
+<div class="upload-form">
+    <h3>Upload Image</h3>
+    <form action="/posts/{{post.id}}/upload" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*" required>
+        <button type="submit">Upload</button>
+    </form>
+</div>
+
+<div class="actions">
+    <a href="/posts/{{post.id}}/edit">Edit</a>
+    <form action="/posts/{{post.id}}" method="post" style="display: inline;">
+        <input type="hidden" name="_method" value="delete">
+        <button type="submit">Delete</button>
+    </form>
+    <a href="/posts">Back to Posts</a>
+</div>
+
+<style>
+.timing-info {
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 20px;
+    font-style: italic;
+}
+</style>

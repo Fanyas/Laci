@@ -1,0 +1,9 @@
+<h2>Subscriptions</h2>
+<ul id="subscriptions-list">
+  {{#each subscriptions}}
+    <li>
+      <a href="/subscriptions/{{this.id}}">{{this.level}}</a>
+    </li>
+  {{/each}}
+</ul>
+<a href="/subscriptions/add">Add Subscription</a>

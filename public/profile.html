@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="профиль, пользователь">
+    <meta name="description" content="Профиль пользователя на платформе Laci">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Raleway:ital,wght@0,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://vjs.zencdn.net/7.14.3/video-js.css" rel="stylesheet">
+    <script src="scripts/loadTime.js"></script>
+    <script src="scripts/documentLocation.js"></script>
+    <script src="https://vjs.zencdn.net/7.14.3/video.min.js"></script>
+    <title>Профиль - Laci</title>
+</head>
+<body>
+    <header>
+        <section class="header-section">
+            <h1>Laci</h1>
+            <div class="header-section__buttons">
+                <a href="index.html" class="nav-button">Home</a>
+                <a href="sign-up.html" class="nav-button">Sign-Up</a>
+                <a href="sign-in.html" class="nav-button">Sign-In</a>
+            </div>
+        </section>
+    </header>
+    <main>
+        <section class="profile-section">
+            <h2>Профиль пользователя</h2>
+            <div id="profileData" class="profile-data">
+                <!-- Данные профиля будут загружены сюда -->
+            </div>
+            <div id="preloader" class="preloader">
+                <img src="img/among-us-twerk.gif" alt="Loading...">
+            </div>
+
+            <!-- Пример видеоплеера с локальным видео -->
+            <section class="video-section">
+                <h2>Пример видео</h2>
+                <video
+                    id="local-video"
+                    class="video-js vjs-default-skin"
+                    controls
+                    preload="auto"
+                    width="640"
+                    height="360"
+                    poster="img/poster.png"
+                    data-setup="{}"
+                >
+                    <source src="videos/example.mp4" type="video/mp4">
+                    <p class="vjs-no-js">
+                        Чтобы просматривать видео, пожалуйста, включите JavaScript и обновите браузер.
+                        <a href="https://videojs.com/html5-video-support/" target="_blank">Посмотрите, какие браузеры поддерживают видео в формате HTML5</a>.
+                    </p>
+                </video>
+            </section>
+        </section>
+    </main>
+    <footer>
+        <div>
+            <p>&copy; 2024 Laci: broadcast yourself</p>
+        </div>
+    </footer>
+    <script src="scripts/loadProfile.js"></script>
+</body>
+</html>

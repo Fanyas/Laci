@@ -1,0 +1,10 @@
+<h2>Edit Comment</h2>
+<form action="/comments/{{comment.id}}" method="post">
+  <input type="hidden" name="_method" value="patch">
+
+  <label for="content">Content:</label>
+  <textarea id="content" name="content" required>{{comment.content}}</textarea>
+  
+  <button type="submit">Update</button>
+</form>
+<a href="/comments/{{comment.id}}">Cancel</a>

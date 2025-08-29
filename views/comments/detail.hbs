@@ -1,0 +1,10 @@
+<h2>Comment Details</h2>
+<p>Content: {{comment.content}}</p>
+<p>Post ID: {{comment.postId}}</p>
+<p>Author ID: {{comment.authorId}}</p>
+<a href="/comments/{{comment.id}}/edit">Edit</a>
+<form action="/comments/{{comment.id}}" method="post">
+  <input type="hidden" name="_method" value="delete">
+  <button type="submit">Delete</button>
+</form>
+<a href="/comments">Back to Comments</a>

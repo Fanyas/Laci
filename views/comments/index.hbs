@@ -1,0 +1,9 @@
+<h2>Comments</h2>
+<ul id="comments-list">
+  {{#each comments}}
+    <li>
+      <a href="/comments/{{this.id}}">{{this.content}}</a>
+    </li>
+  {{/each}}
+</ul>
+<a href="/comments/add">Add Comment</a>
